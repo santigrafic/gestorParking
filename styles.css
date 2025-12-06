@@ -1,0 +1,234 @@
+/* ----------------------------------------------------------
+   EXAMEN DWEC - Hoja de estilos base para aplicación Parking
+   Los alumnos pueden ampliarla pero NO eliminar reglas base.
+   ---------------------------------------------------------- */
+
+/* Variables de color */
+:root {
+    --card: #ffffff;
+    --accent: #2c7be5;
+    --grey: #6c757d;
+}
+
+/* Fuente general */
+* {
+    box-sizing: border-box;
+    font-family: 'Bebas Neue', sans-serif;
+}
+
+/* Fondo general con imagen proporcionada */
+body {
+    margin: 0;
+    color: #222;
+
+    /* Imagen de fondo obligatoria para el examen */
+    background: url("imagen.jpg") no-repeat center center fixed;
+    background-size: cover;     /* Ajuste correcto */
+}
+
+/* Encabezado */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    background: rgba(255,255,255,0.85);  /* transparente para ver fondo */
+    border-bottom: 1px solid #ccc;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 22px;
+}
+
+/* -----------------------------------
+   MAQUETACIÓN
+----------------------------------- */
+main {
+    display: flex;
+    gap: 20px;
+    padding: 16px;
+    min-height: 85vh;
+}
+
+/* -----------------------------------
+   CONTADOR
+----------------------------------- */
+
+.header-right {
+  display: flex;           /* activa flexbox */
+  align-items: center;     /* centra verticalmente los elementos */
+  gap: 20px;               /* espacio entre los divs */
+}
+
+/* Opcional: estilos para cada div */
+#operarioBienvenida {
+  font-weight: bold;
+}
+
+#contadorPlazas {
+  display: flex;           /* si quieres meter varios contadores dentro */
+  gap: 10px;
+}
+
+
+/* -----------------------------------
+   MENÚ LATERAL
+----------------------------------- */
+.menu {
+    width: 230px;
+}
+
+.menu nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Botones del menú */
+.menu-btn {
+    background: rgba(255, 255, 255, 0.20);
+    border: 1px solid rgba(255,255,255,0.5);
+    padding: 12px;
+    font-size: 18px;
+    cursor: pointer;
+    border-radius: 6px;
+    text-align: left;
+
+    /* Ligera transparencia */
+    backdrop-filter: blur(2px);
+    color: #fff;
+}
+
+.menu-btn:hover {
+    background: rgba(255,255,255,0.35);
+}
+
+/* -----------------------------------
+   CONTENIDOS
+----------------------------------- */
+.content {
+    flex: 1;
+}
+
+.panel {
+    background: rgba(255,255,255,0.80);
+    padding: 20px;
+    border-radius: 6px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+
+/* Formularios */
+label {
+    display: block;
+    margin: 10px 0 4px;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+/* Botones */
+button {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+button:hover {
+    background: #1b66c9;
+}
+
+button[type="button"] {
+    background: var(--grey);
+}
+
+.form-actions {
+    margin-top: 14px;
+    display: flex;
+    gap: 10px;
+}
+
+/* -----------------------------------
+   ESTADO DEL PARKING
+----------------------------------- */
+#plazasInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.elementoPlaza {
+    background: rgba(255,255,255,0.70);
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* Mensajes */
+.mensajes {
+    margin-top: 10px;
+    min-height: 20px;
+}
+
+/* -----------------------------------
+   TABLA DE LISTADO
+----------------------------------- */
+#tablaListado table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#tablaListado th,
+#tablaListado td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    font-size: 16px;
+}
+
+.badge {
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.alumno {
+    background: #e6ffed;
+    color: #007a33;
+}
+
+.profesor {
+    background: #e8f2ff;
+    color: #0b61d8;
+}
+
+.moto {
+    background: #f0f0f0;
+    color: #555;
+}
+
+/* -----------------------------------
+   Responsive
+----------------------------------- */
+@media (max-width: 800px) {
+    main {
+        flex-direction: column;
+    }
+
+    .menu {
+        width: 100%;
+    }
+
+    .menu nav {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+}
